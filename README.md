@@ -27,7 +27,14 @@ Requirements
 =====
 * JDK 17 or newer
 * Maven 3.6.3 or newer (a Maven wrapper is included: `./mvnw`)
-* `tot-commons` 3.6.1, which is not published to Maven Central yet. Install it locally first:
+* `tot-commons` 4.0.0, which is not in a Maven repository yet. Install it locally first, either from the
+  [v4.0.0 release](https://github.com/syamsathyan/Thoughts-Of-Things/releases/tag/v4.0.0) jar:
+
+```
+mvn install:install-file -Dfile=tot-commons-4.0.0.jar -DgroupId=org.humancontinuum.tot -DartifactId=tot-commons -Dversion=4.0.0 -Dpackaging=jar
+```
+
+  or by building it from source:
 
 ```
 cd ../thoughts-of-things

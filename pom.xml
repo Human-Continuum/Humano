@@ -18,7 +18,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
-        <tot-commons.version>3.6.1</tot-commons.version>
+        <tot-commons.version>4.0.0</tot-commons.version>
         <junit.version>4.13.2</junit.version>
     </properties>
 
