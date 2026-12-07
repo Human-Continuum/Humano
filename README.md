@@ -61,4 +61,6 @@ The Java package is `org.humancontinuum.humano`.
 
 License
 =====
-Apache License 2.0, see [LICENSE](LICENSE).
+[Human Continuum Life License (HCLL) v1.0](https://github.com/Human-Continuum/human-continuum-life-license), see [LICENSE](LICENSE).
+
+Free to use, modify and share, including commercially. Use for war and weapons, human rights abuse, or environmental destruction is prohibited, as is use by parties with a formal finding against them for those acts. Products built with Humano must carry the same license. This is a source-available license, not an OSI-approved open source license.

@@ -9,8 +9,8 @@
     <description>A minimal neural network and language model library built on Thoughts-Of-Things. This is a Humanitarian Project for safety and related Human protocols only.</description>
     <licenses>
         <license>
-            <name>The Apache Software License, Version 2.0</name>
-            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <name>Human Continuum Life License, Version 1.0</name>
+            <url>https://github.com/Human-Continuum/human-continuum-life-license/blob/main/v1.0/LICENSE.md</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
