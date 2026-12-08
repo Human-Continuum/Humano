@@ -1,34 +1,42 @@
 Humano
 ===================
-#### A minimal neural network and language model library, part of Human Continuum.
+#### A local, trustworthy AI assistant in Java, part of Human Continuum.
 
 > This is a Humanitarian Project for safety and related Human protocols only.
 
 Human Continuum: preserving and advancing humanity across generations.
 
-Humano is a small, dependency-light Java library for learning how neural networks and language models work, from first principles. It builds on [Thoughts-Of-Things](https://github.com/syamsathyan/Thoughts-Of-Things) (`tot-commons`), which it uses as a dependency.
+Humano aims to be a local AI assistant that people can trust: it runs on your machine, keeps your data there, answers from your own documents with citations, and says "I don't know" when the sources do not support an answer. It builds on [Thoughts-Of-Things](https://github.com/syamsathyan/Thoughts-Of-Things) (`tot-commons`), which it uses as a dependency.
 
 Status
 =====
-Early setup. There is no neural network code yet.
+Early. The data model exists and is tested. There is no tokenizer, embedding code, vector store or model runtime yet, so Humano cannot answer questions today.
 
-Planned scope
+What exists:
+* `chat`: `Role`, `Message`, `Conversation` (immutable).
+* `rag`: `Document`, `Chunk`, `Embedding`, `SearchResult`, `Citation`.
+* `trust`: `ModelCard` (source, license and known limits of a model) and `Answer` (an answer cannot be marked grounded without a citation, and `Answer.unknown()` is the "I don't know" reply).
+* Vectors and similarity search math come from `tot-commons` (`DenseVector`, using the JDK Vector API).
+
+Plan
 =====
-* A core engine: matrices, stackable layers, activations, losses, optimizers, automatic differentiation, and saving and loading models.
-* Simulations you can run and watch, starting with XOR.
-* Learning modes: online learning from new data, self-supervised learning from unlabeled text, and reinforcement learning.
-* Text: a tokenizer, embeddings and a small next-character model.
-* Retrieval (RAG): text embeddings, a vector store and similarity search.
-* A tiny GPT-style transformer.
+1. **Core and retrieval:** tokenizer, an embedding interface, an in-memory vector store with cosine similarity search, and citations back to source passages.
+2. **Model runtime:** run an existing open-weight model locally behind one interface, using a pure-Java engine such as [Jlama](https://github.com/tjake/Jlama) or [llama3.java](https://github.com/mukel/llama3.java), so no native code is needed. Which engine is not decided yet.
+3. **Trust layer:** no network access during inference (enforced by a test), no telemetry, conversations stored in a plain format the user can read and delete, a visible system prompt and sources, a model card for every model, and an evaluation set for harmful requests, hallucination and privacy leakage run before each release.
+4. **Learning code:** small from-scratch networks and a tiny transformer, kept for teaching and research. They are not the assistant.
 
-This is a learning and research library. It runs on the CPU in plain Java, so the language models it can train are small.
+Limits
+=====
+* Humano does not train large models. Training happens elsewhere, and Humano loads finished weights.
+* Model weights have their own licenses. Check each one before bundling it, since some conflict with the terms of the license below.
+* Trust features reduce risk and do not remove it. The training data of a model is outside Humano's control.
 
 Requirements
 =====
 * JDK 22 or newer. Humano uses the JDK Vector API, an incubator module, through `tot-commons`, so anything that
   runs Humano code needs `--add-modules jdk.incubator.vector` (the Maven build sets this for tests).
 * Maven 3.6.3 or newer (a Maven wrapper is included: `./mvnw`)
-* `tot-commons` 4.1.0-SNAPSHOT, which is not in a Maven repository yet. Build and install it locally first:
+* `tot-commons` 5.0.0-SNAPSHOT, which is not in a Maven repository yet. Build and install it locally first:
 
 ```
 cd ../thoughts-of-things

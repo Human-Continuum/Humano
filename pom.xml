@@ -6,7 +6,7 @@
     <version>0.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>Humano</name>
-    <description>A minimal neural network and language model library built on Thoughts-Of-Things. This is a Humanitarian Project for safety and related Human protocols only.</description>
+    <description>A local, trustworthy AI assistant library built on Thoughts-Of-Things. This is a Humanitarian Project for safety and related Human protocols only.</description>
     <licenses>
         <license>
             <name>Human Continuum Life License, Version 1.0</name>
@@ -18,7 +18,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>22</maven.compiler.release>
-        <tot-commons.version>4.1.0-SNAPSHOT</tot-commons.version>
+        <tot-commons.version>5.0.0-SNAPSHOT</tot-commons.version>
         <junit.version>4.13.2</junit.version>
     </properties>
 
