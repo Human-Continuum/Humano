@@ -25,16 +25,10 @@ This is a learning and research library. It runs on the CPU in plain Java, so th
 
 Requirements
 =====
-* JDK 17 or newer
+* JDK 22 or newer. Humano uses the JDK Vector API, an incubator module, through `tot-commons`, so anything that
+  runs Humano code needs `--add-modules jdk.incubator.vector` (the Maven build sets this for tests).
 * Maven 3.6.3 or newer (a Maven wrapper is included: `./mvnw`)
-* `tot-commons` 4.0.0, which is not in a Maven repository yet. Install it locally first, either from the
-  [v4.0.0 release](https://github.com/syamsathyan/Thoughts-Of-Things/releases/tag/v4.0.0) jar:
-
-```
-mvn install:install-file -Dfile=tot-commons-4.0.0.jar -DgroupId=org.humancontinuum.tot -DartifactId=tot-commons -Dversion=4.0.0 -Dpackaging=jar
-```
-
-  or by building it from source:
+* `tot-commons` 4.1.0-SNAPSHOT, which is not in a Maven repository yet. Build and install it locally first:
 
 ```
 cd ../thoughts-of-things
